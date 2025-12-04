@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/task_card"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/_16dp"
+    app:cardCornerRadius="@dimen/_8dp">
+
+    <LinearLayout
+        android:orientation="horizontal"
+        android:padding="@dimen/_8dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <androidx.appcompat.widget.AppCompatCheckBox
+            android:padding="@dimen/_8dp"
+            android:id="@+id/task_check_box"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:buttonTint="@color/darkBlue"
+            android:textSize="@dimen/_16sp"
+            tools:text="this is the first task " />
+
+        <ImageView
+            android:layout_gravity="center"
+            android:id="@+id/edit_icon"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/_8dp"
+            android:src="@drawable/edit" />
+
+        <ImageView
+            android:layout_gravity="center"
+            android:id="@+id/delete_icon"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/_8dp"
+            android:src="@drawable/outline_auto_delete_24" />
+
+    </LinearLayout>
+
+</androidx.cardview.widget.CardView>
