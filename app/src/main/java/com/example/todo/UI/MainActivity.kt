@@ -11,9 +11,7 @@ import com.example.todo.Logic.TasksListener
 import com.example.todo.Logic.TasksReposotary
 import com.example.todo.Logic.TasksSavedListener
 import com.example.todo.Models.TaskModel
-import com.example.todo.Models.TasksList
 import com.example.todo.databinding.ActivityMainBinding
-import kotlinx.collections.immutable.toPersistentList
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 
@@ -31,8 +29,8 @@ class MainActivity : AppCompatActivity(), TasksListener, TasksSavedListener {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
-        reposotary= TasksReposotary(this)
-        val myTasksList = runBlocking { reposotary.readAll().tasksList }
+        reposotary = TasksReposotary(this)
+        val myTasksList = reposotary.readAll()
         adapter = TasksAdapter(myTasksList, this)
         binding.tasksRecycler.adapter = adapter
         binding.FABBTN.setOnClickListener {
@@ -42,21 +40,16 @@ class MainActivity : AppCompatActivity(), TasksListener, TasksSavedListener {
     }
 
     override fun onToggle(id: Int) {
-       lifecycleScope.launch {
            reposotary.toggleTask(id)
-           val newList = reposotary.readAll().tasksList
+           val newList = reposotary.readAll()
            adapter.updateList(newList)
 
-       }
     }
 
     override fun onDelete(id: Int) {
-        lifecycleScope.launch {
             reposotary.deleteTask(id)
-            val newList = reposotary.readAll().tasksList
+            val newList = reposotary.readAll()
             adapter.updateList(newList)
-
-        }
     }
 
     override fun onEdit(task: TaskModel) {
@@ -65,18 +58,15 @@ class MainActivity : AppCompatActivity(), TasksListener, TasksSavedListener {
     }
 
     override fun onTaskSaved(newTask: TaskModel) {
-        lifecycleScope.launch {
             reposotary.addTask(newTask)
-            val newList = reposotary.readAll().tasksList
+            val newList = reposotary.readAll()
             adapter.updateList(newList)
-
-        }
     }
 
     override fun onTaskUpdated(updatedTask: TaskModel) {
         lifecycleScope.launch {
             reposotary.updateTask(updatedTask)
-            val newList = reposotary.readAll().tasksList
+            val newList = reposotary.readAll()
             adapter.updateList(newList)
 
         }

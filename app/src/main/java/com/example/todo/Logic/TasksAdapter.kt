@@ -8,10 +8,9 @@ import android.widget.ImageView
 import androidx.cardview.widget.CardView
 import androidx.recyclerview.widget.RecyclerView
 import com.example.todo.Models.TaskModel
-import com.example.todo.Models.TasksList
 import com.example.todo.R
 
-class TasksAdapter(var tasksList: List<TaskModel>, val listener: TasksListener): RecyclerView.Adapter<TasksAdapter.TaskViewHolder>() {
+class TasksAdapter(var tasksList: ArrayList<TaskModel>, val listener: TasksListener): RecyclerView.Adapter<TasksAdapter.TaskViewHolder>() {
     override fun onCreateViewHolder(
         parent: ViewGroup,
         viewType: Int
@@ -26,21 +25,15 @@ class TasksAdapter(var tasksList: List<TaskModel>, val listener: TasksListener):
     ) {
         val task = tasksList[position]
         holder.checkBox.text = task.title
-        holder.checkBox.isChecked = task.checked
-        holder.checkBox.setOnClickListener {
-            listener.onToggle(task.id)
-        }
-        holder.delete.setOnClickListener {
-            listener.onDelete(task.id)
-        }
-        holder.edit.setOnClickListener {
-            listener.onEdit(task)
-        }
+        holder.checkBox.isChecked = (task.checked!=0)
+        holder.checkBox.setOnClickListener { listener.onToggle(task.id!!) }
+        holder.delete.setOnClickListener { listener.onDelete(task.id!!) }
+        holder.edit.setOnClickListener { listener.onEdit(task) }
     }
 
     override fun getItemCount(): Int = tasksList.size
 
-    fun updateList(newTasks: List<TaskModel>) {
+    fun updateList(newTasks: ArrayList<TaskModel>) {
         tasksList = newTasks
         notifyDataSetChanged()
     }

@@ -24,17 +24,14 @@ class AddTaskFragment: BottomSheetDialogFragment(){
         listener = context as? TasksSavedListener
     }
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-    }
-
+    override fun onCreate(savedInstanceState: Bundle?) { super.onCreate(savedInstanceState) }
 
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        binding= FragmentAddTaskBinding.inflate(inflater,container,false)
+        binding = FragmentAddTaskBinding.inflate(inflater,container,false)
         dialog?.window?.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
         return binding.root
     }
@@ -67,9 +64,10 @@ class AddTaskFragment: BottomSheetDialogFragment(){
     companion object {
         fun newInstance(isNew: Boolean, task: TaskModel? = null): AddTaskFragment {
             val addTaskFragment = AddTaskFragment()
-            val bundle = Bundle()
-            bundle.putBoolean("isNew", isNew)
-            bundle.putSerializable("task", task)
+            val bundle = Bundle().apply {
+                putBoolean("isNew", isNew)
+                putSerializable("task", task)
+            }
             addTaskFragment.arguments = bundle
             return addTaskFragment
         }

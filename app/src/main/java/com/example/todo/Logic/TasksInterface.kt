@@ -1,17 +1,16 @@
 package com.example.todo.Logic
 
 import com.example.todo.Models.TaskModel
-import com.example.todo.Models.TasksList
 
 interface TasksInterface {
 
-    suspend fun readAll(): TasksList
+    fun readAll(): ArrayList<TaskModel>
 
-    suspend fun addTask(task: TaskModel)
+    fun addTask(task: TaskModel):Boolean
 
-    suspend fun updateTask(newTask: TaskModel)
+    fun updateTask(newTask: TaskModel):Boolean
 
-    suspend fun toggleTask(id: Int)
+    fun toggleTask(id: Int):Boolean
 
-    suspend fun deleteTask(id: Int)
+    fun deleteTask(id: Int):Boolean
 }
